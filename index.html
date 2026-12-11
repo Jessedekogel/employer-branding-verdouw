@@ -33,6 +33,7 @@ h1 .punt,h2 .punt{color:var(--groen)}
 .speler{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.45);background:#000;aspect-ratio:16/9}
 .speler video{width:100%;height:100%;display:block}
 .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:14px;background:var(--groen-d);color:#fff;border:none;border-radius:60px;padding:16px 30px 16px 22px;font:inherit;font-weight:800;font-size:20px;cursor:pointer;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+[hidden]{display:none!important}
 .play:hover,.play:focus-visible{background:var(--groen);outline:3px solid #fff;outline-offset:3px}
 .play i{width:0;height:0;border-left:20px solid #fff;border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:6px}
 .hfst{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
@@ -394,7 +395,7 @@ footer b{color:#fff}
 (function(){
   // hoofdstukknoppen in de film
   var v=document.getElementById('video'),pl=document.getElementById('play');
-  pl.addEventListener('click',function(){v.play();});v.addEventListener('play',function(){pl.hidden=true;});
+  pl.addEventListener('click',function(){v.play();});v.addEventListener('play',function(){pl.hidden=true;});v.addEventListener('ended',function(){pl.hidden=false;});
   document.querySelectorAll('.hfst button').forEach(function(b){b.addEventListener('click',function(){v.currentTime=parseFloat(b.dataset.t);v.play();});});
   // actieve link in de navigatie
   var links=[].slice.call(document.querySelectorAll('nav a'));
